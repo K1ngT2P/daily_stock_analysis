@@ -88,8 +88,6 @@ jobs:
           # LLM_CHANNELS: ${{ vars.LLM_CHANNELS || secrets.LLM_CHANNELS }}
           # Modelflare: 只需 MODELFLARE_KEY; 以下渠道配置供高级覆盖。
           # MODELFLARE_KEY: ${{ secrets.MODELFLARE_KEY }}
-        run: |
-          python main.py --dry-run --stocks "000625,002885,588170,600283,600418,600487,600498,601065,000001,399001,399006,NVDA,SKHY,SPCX,MU,SNDK,TSLA,AAPL,AMD,GOOG,GOOGL,QQQ,VOO,DIA,SOXQ"
         
           # ==========================================
           # 通知渠道（可同时配置多个，全部推送）
@@ -216,7 +214,7 @@ jobs:
           if [ -n "${STOCK_LIST_CONFIG:-}" ]; then
             export STOCK_LIST="$STOCK_LIST_CONFIG"
           elif [ -z "${STOCK_LIST:-}" ]; then
-            export STOCK_LIST="600519"
+            export STOCK_LIST="000625,002885,588170,600283,600418,600487,600498,601065,000001,399001,399006,NVDA,SKHY,SPCX,MU,SNDK,TSLA,AAPL,AMD,GOOG,GOOGL,QQQ,VOO,DIA,SOXQ"
           fi
 
           # 处理 LITELLM YAML 配置文件
