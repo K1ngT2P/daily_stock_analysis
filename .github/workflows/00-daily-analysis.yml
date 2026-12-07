@@ -325,6 +325,12 @@ jobs:
           else
             python main.py $FORCE_RUN_ARG
           fi
+
+      - name: 导出个股行情事实包
+        if: always()
+        env:
+          STOCK_LIST_CONFIG: ${{ vars.STOCK_LIST || secrets.STOCK_LIST }}
+        run: python scripts/export_stock_snapshot.py --stocks "$STOCK_LIST_CONFIG"
       
       - name: 上传分析报告
         uses: actions/upload-artifact@v6
